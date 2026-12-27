@@ -224,12 +224,12 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
-    // Pre-loaded roles, plus empty boxes
+    // The four agreed leadership roles, one per box
     const rolesPool = [
-        "Member (Female)",
-        "Empty",
-        "Empty",
-        "Empty"
+        "Executive Director",
+        "Programs & Partnerships Director",
+        "Applicant Services Director",
+        "Operations & Finance Director"
     ];
 
     let currentUser = null;
