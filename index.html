@@ -1,369 +1,181 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Role Mystery Box Selector</title>
-    <style>
-        :root {
-            --primary: #4f46e5;
-            --primary-hover: #4338ca;
-            --background: #f3f4f6;
-            --card-bg: #ffffff;
-            --text: #1f2937;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: var(--background);
-            color: var(--text);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        .container {
-            background: var(--card-bg);
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            width: 100%;
-            max-width: 600px;
-            text-align: center;
-        }
-
-        h1 {
-            margin-bottom: 20px;
-            font-size: 24px;
-            color: #111827;
-        }
-
-        /* Sign In Screen Styles */
-        #login-screen {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        input[type="text"] {
-            padding: 12px;
-            border: 1px solid #d1d5db;
-            border-radius: 6px;
-            font-size: 16px;
-            width: 100%;
-            outline: none;
-        }
-
-        input[type="text"]:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
-        }
-
-        button {
-            background-color: var(--primary);
-            color: white;
-            padding: 12px;
-            border: none;
-            border-radius: 6px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        button:hover {
-            background-color: var(--primary-hover);
-        }
-
-        /* Game Screen Styles */
-        #game-screen {
-            display: none;
-        }
-
-        .user-badge {
-            background: #e0e7ff;
-            color: var(--primary);
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-weight: 600;
-            display: inline-block;
-            margin-bottom: 20px;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-            gap: 15px;
-            margin-top: 20px;
-        }
-
-        .box {
-            background: #3b82f6;
-            color: white;
-            aspect-ratio: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 18px;
-            transition: transform 0.2s, background 0.2s, opacity 0.5s;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-        }
-
-        .box:hover {
-            transform: translateY(-3px);
-            background: #2563eb;
-        }
-
-        .box-icon {
-            font-size: 28px;
-            margin-bottom: 5px;
-        }
-
-        .box.opened {
-            background: #9ca3af;
-            cursor: default;
-            font-size: 13px;
-            padding: 6px;
-            text-align: center;
-        }
-
-        .box.opened:hover {
-            transform: none;
-            background: #9ca3af;
-        }
-
-        .box.opened.has-role {
-            background: #16a34a;
-        }
-
-        /* Result Screen Styles */
-        #result-screen {
-            display: none;
-        }
-
-        .reveal-card {
-            background: #f0fdf4;
-            border: 2px dashed #22c55e;
-            padding: 25px;
-            border-radius: 8px;
-            margin: 20px 0;
-        }
-
-        .role-text {
-            font-size: 28px;
-            font-weight: 800;
-            color: #16a34a;
-            margin-top: 10px;
-        }
-
-        .error-message {
-            color: #dc2626;
-            background: #fee2e2;
-            padding: 10px;
-            border-radius: 6px;
-            margin-bottom: 15px;
-            display: none;
-            font-weight: 500;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SJP role picker</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#111827;--soft:#4b5563;--orange:#e8730c;--tint:#fff5ea;--line:#e5e7eb}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 'Josefin Sans','Segoe UI',Arial,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:auto;padding:28px 16px 56px}
+h1{font-size:clamp(32px,7vw,46px);line-height:1.05;margin:0 0 10px}
+h2{font-size:26px;line-height:1.15;margin:0 0 14px}
+h3{font-size:20px;line-height:1.2;margin:0 0 4px}
+p{margin:0 0 14px}
+.soft{color:var(--soft)}
+form,.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{font-weight:600}
+input{display:block;width:100%;margin-top:4px;padding:12px;min-height:48px;font:inherit;color:var(--ink);background:#fff;border:1.5px solid #9ca3af;border-radius:8px}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;font:700 17px/1.2 'Josefin Sans','Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--orange);border:0;border-radius:8px;cursor:pointer;text-decoration:none}
+.plain{background:#fff;border:1.5px solid var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+form button,#err{grid-column:1/-1}
+#err{color:#b91c1c;font-weight:600;margin:0}
+#boxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
+#boxes button{flex-direction:column;gap:8px;min-height:158px;padding:12px 6px;background:var(--tint);text-align:center;overflow-wrap:break-word}
+#boxes button:not(:disabled):hover{background:#ffe3c4}
+#boxes button:disabled{cursor:default;color:var(--ink)}
+#boxes .open{background:#fff;border:2px solid var(--orange)}
+#boxes small{font-size:15px;font-weight:400}
+svg{width:64px;height:64px}
+#card{background:var(--tint);padding:22px;border-radius:10px;margin:18px 0}
+#card h2{font-size:32px;margin-bottom:8px}
+ul{margin:8px 0 0;padding-left:20px}
+dl{margin:0 0 20px;border-top:2px solid var(--ink)}
+dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+dt{overflow-wrap:break-word}dd{margin:0;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+#roles{margin-top:44px;padding-top:28px;border-top:2px solid var(--ink)}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+@media(max-width:600px){form,#list{grid-template-columns:minmax(0,1fr)}#boxes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
+<main>
+<section id="start">
+  <h1>Who gets which role?</h1>
+  <p class="soft">Type the four names on one phone or computer. Each person then opens one mystery box, and every box holds a different role.</p>
+  <form id="form" novalidate>
+    <label for="n0">Person 1<input id="n0" autocomplete="off" maxlength="40"></label>
+    <label for="n1">Person 2<input id="n1" autocomplete="off" maxlength="40"></label>
+    <label for="n2">Person 3<input id="n2" autocomplete="off" maxlength="40"></label>
+    <label for="n3">Person 4<input id="n3" autocomplete="off" maxlength="40"></label>
+    <p id="err" role="alert" hidden></p>
+    <button>Start the draw</button>
+  </form>
+</section>
 
-<div class="container">
-    <!-- 1. SIGN IN SCREEN -->
-    <div id="login-screen">
-        <h1>Sign In to Pick a Box</h1>
-        <div id="login-error" class="error-message"></div>
-        <input type="text" id="username-input" placeholder="Enter your full name" required>
-        <button onclick="handleSignIn()">Sign In</button>
-    </div>
+<section id="draw" hidden>
+  <h1 id="turn" tabindex="-1"></h1>
+  <p class="soft" id="hint"></p>
+  <div id="boxes"></div>
+  <div id="card" aria-live="polite" hidden></div>
+  <button id="next" hidden></button>
+</section>
 
-    <!-- 2. MAIN GAME SCREEN -->
-    <div id="game-screen">
-        <h1>Select Exactly One Mystery Box</h1>
-        <div id="user-display" class="user-badge"></div>
-        <p style="color: #6b7280; font-size: 14px;">Once a box is opened, it stays open (visible to everyone) and locked in. Unopened boxes stay closed.</p>
-        <div id="box-grid" class="grid"></div>
-    </div>
+<section id="done" hidden>
+  <h1 tabindex="-1" id="doneTitle">Our four directors</h1>
+  <p class="soft">Communications is shared by all four.</p>
+  <dl id="result"></dl>
+  <div class="row">
+    <button id="copy">Copy the result</button>
+    <a class="btn plain" id="wa" target="_blank" rel="noopener">Share on WhatsApp</a>
+    <button class="plain" id="again">Draw again</button>
+  </div>
+  <p id="msg" role="status" style="margin-top:12px"></p>
+</section>
 
-    <!-- 3. RESULT SCREEN -->
-    <div id="result-screen">
-        <h1>Selection Confirmed!</h1>
-        <div class="reveal-card">
-            <p>Thank you for participating. You have drawn:</p>
-            <div id="revealed-role" class="role-text"></div>
-        </div>
-        <p style="color: #6b7280; font-size: 14px;">Your response has been locked. You cannot pick another box.</p>
-    </div>
-</div>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<section id="roles">
+  <h2>What each role does</h2>
+  <div id="list"></div>
+</section>
+</main>
 <script>
-    const firebaseConfig = {
-        apiKey: "AIzaSyBJRYEsgdtYs3eV_2ZnJ4dLU8yFbmOAHDg",
-        authDomain: "committee-role-picker.firebaseapp.com",
-        databaseURL: "https://committee-role-picker-default-rtdb.firebaseio.com",
-        projectId: "committee-role-picker",
-        storageBucket: "committee-role-picker.firebasestorage.app",
-        messagingSenderId: "599973518116",
-        appId: "1:599973518116:web:1ba866e77353c500a871b1"
-    };
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.database();
+{
+const ROLES = [
+  ["Executive Director", "Overall leadership, strategy and coordination.", ["Sets the goals and yearly plan with the team", "Chairs meetings and follows up on decisions", "Represents SJP and handles legal matters"]],
+  ["Programs & Partnerships Director", "University, Ausbildung, fellowships, au pair and international partnerships.", ["Plans and improves each programme", "Finds and manages partners", "Checks that every partner and opportunity is genuine"]],
+  ["Applicant Services Director", "Applicant assessment, guidance, documentation and follow-up.", ["Receives applications and checks who qualifies", "Holds one-to-one talks and guides applicants", "Follows each participant until departure"]],
+  ["Operations & Finance Director", "Administration, financial management, budgeting and records.", ["Runs daily administration and keeps records", "Prepares the budget and tracks spending", "Gives the team a money report every month"]]
+];
+const KEY = "sjp-role-draw";
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+const GIFT = '<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#e8730c" d="M8 28h48v30H8z"/><path fill="#f59a47" d="M4 18h56v12H4z"/><path fill="#111827" d="M28 18h8v40h-8z"/><path fill="none" stroke="#111827" stroke-width="4" d="M32 18C18 18 16 6 23 6s9 12 9 12 2-12 9-12 5 12-9 12z"/></svg>';
 
-    // The four agreed leadership roles, one per box
-    const rolesPool = [
-        "Executive Director",
-        "Programs & Partnerships Director",
-        "Applicant Services Director",
-        "Operations & Finance Director"
-    ];
+// state: names in turn order; boxes = role number per box; picks = box opened by each person
+let state = null, showing = false;
 
-    let currentUser = null;
-    let currentUserKey = null;
+function shuffled() {
+  const a = [0, 1, 2, 3];
+  for (let i = 3; i > 0; i--) {
+    // skip the few values that would make the draw uneven
+    let r; do r = crypto.getRandomValues(new Uint32Array(1))[0]; while (r >= 4294967296 - 4294967296 % (i + 1));
+    const j = r % (i + 1); [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+const save = () => { try { state ? localStorage.setItem(KEY, JSON.stringify(state)) : localStorage.removeItem(KEY); } catch {} };
+const roleOf = person => ROLES[state.boxes[state.picks[person]]];
 
-    // Helper function to shuffle array items uniformly
-    function shuffle(array) {
-        for (let i = array.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [array[i], array[j]] = [array[j], array[i]];
-        }
-        return array;
+function duties(parent, role) {
+  parent.append(el("p", role[1]));
+  const ul = el("ul"); role[2].forEach(d => ul.append(el("li", d))); parent.append(ul);
+}
+
+function render(focus) {
+  const count = state ? state.picks.length : 0;
+  const view = !state ? "start" : count === 4 && !showing ? "done" : "draw";
+  for (const v of ["start", "draw", "done"]) $(v).hidden = v !== view;
+  if (view === "draw") {
+    const person = showing ? count - 1 : count;
+    $("turn").textContent = showing ? state.names[person] + ", this is your role" : state.names[person] + ", open a box";
+    $("hint").textContent = "Person " + (person + 1) + " of 4";
+    $("boxes").replaceChildren(...state.boxes.map((r, i) => {
+      const b = el("button"), owner = state.picks.indexOf(i);
+      if (owner < 0) { b.innerHTML = GIFT; b.append(el("span", "Box " + (i + 1))); b.disabled = showing; b.onclick = () => open(i); }
+      else { b.className = "open"; b.disabled = true; b.append(el("span", ROLES[r][0]), el("small", state.names[owner])); }
+      return b;
+    }));
+    $("card").hidden = $("next").hidden = !showing;
+    $("card").replaceChildren();
+    if (showing) {
+      $("card").append(el("h2", roleOf(person)[0])); duties($("card"), roleOf(person));
+      $("next").textContent = count === 4 ? "See everyone's role" : "Next: " + state.names[count];
     }
-
-    // Firebase keys can't contain ".", "#", "$", "[", "]", "/" — encode the name to be safe.
-    function sanitizeKey(name) {
-        return encodeURIComponent(name.trim().toLowerCase());
-    }
-
-    // boxState lives in Firebase Realtime Database, so it is shared live across every device.
-    // Transaction ensures only one client ever performs the initial shuffle, even if several
-    // people load the page for the first time at the same moment.
-    db.ref('boxState').transaction(current => {
-        if (current === null) {
-            const shuffled = shuffle([...rolesPool]);
-            return shuffled.map(role => ({ role, opened: false }));
-        }
-        return current;
-    });
-
-    // Check if the user has already picked previously upon opening page
-    window.onload = function() {
-        const activeUser = localStorage.getItem('activeUser');
-        if (activeUser) {
-            currentUser = activeUser;
-            currentUserKey = sanitizeKey(activeUser);
-            checkUserGameStatus();
-        }
-    };
-
-    function handleSignIn() {
-        const input = document.getElementById('username-input').value.trim();
-        const errorDiv = document.getElementById('login-error');
-
-        if (input === "") {
-            errorDiv.textContent = "Please enter a valid name to continue.";
-            errorDiv.style.display = "block";
-            return;
-        }
-
-        currentUser = input;
-        currentUserKey = sanitizeKey(input);
-        localStorage.setItem('activeUser', currentUser);
-        errorDiv.style.display = "none";
-
-        checkUserGameStatus();
-    }
-
-    function checkUserGameStatus() {
-        document.getElementById('login-screen').style.display = 'none';
-
-        // Strict Enforcement: If user already has a logged selection, force the result screen
-        db.ref('historyLog/' + currentUserKey).once('value').then(snapshot => {
-            const entry = snapshot.val();
-            if (entry) {
-                showResult(entry.role);
-            } else {
-                showGame();
-            }
-        });
-    }
-
-    function showGame() {
-        document.getElementById('game-screen').style.display = 'block';
-        document.getElementById('user-display').textContent = `Logged in as: ${currentUser}`;
-
-        // Live listener: boxes update in real time as other participants open them.
-        db.ref('boxState').on('value', snapshot => {
-            renderBoxes(snapshot.val() || []);
-        });
-    }
-
-    function renderBoxes(boxState) {
-        const grid = document.getElementById('box-grid');
-        grid.innerHTML = '';
-
-        boxState.forEach((box, index) => {
-            const boxElement = document.createElement('div');
-
-            if (box.opened) {
-                // Opened boxes stay visible and revealed to everyone; they can't be picked again.
-                const isEmpty = box.role === "Empty";
-                boxElement.className = `box opened${isEmpty ? '' : ' has-role'}`;
-                boxElement.innerHTML = `<span class="box-icon">${isEmpty ? '📦' : '🏆'}</span>${box.role}`;
-            } else {
-                // Everything not yet opened stays closed/mystery for everyone.
-                boxElement.className = 'box';
-                boxElement.innerHTML = `<span class="box-icon">🎁</span>Box ${index + 1}`;
-                boxElement.onclick = () => selectBox(index);
-            }
-
-            grid.appendChild(boxElement);
-        });
-    }
-
-    function selectBox(index) {
-        // Atomically claim the box so two people clicking at the same instant can't both win it.
-        db.ref('boxState/' + index).transaction(current => {
-            if (current && current.opened === false) {
-                current.opened = true;
-                return current;
-            }
-            return; // abort — someone already opened this box
-        }).then(result => {
-            if (!result.committed) {
-                alert("Someone just opened that box. Pick another one.");
-                return;
-            }
-
-            const chosenRole = result.snapshot.val().role;
-
-            db.ref('boxState').off('value');
-            db.ref('historyLog/' + currentUserKey).set({ name: currentUser, role: chosenRole });
-
-            showResult(chosenRole);
-        });
-    }
-
-    function showResult(role) {
-        document.getElementById('game-screen').style.display = 'none';
-        document.getElementById('result-screen').style.display = 'block';
-        document.getElementById('revealed-role').textContent = role;
-    }
+  }
+  if (view === "done") {
+    const rows = ROLES.map(role => [role[0], state.names.find((n, p) => roleOf(p) === role)]);
+    $("result").replaceChildren(...rows.map(([role, name]) => { const d = el("div"); d.append(el("dt", name), el("dd", role)); return d; }));
+    $("wa").href = "https://wa.me/?text=" + encodeURIComponent(text());
+    $("msg").textContent = ""; $("again").textContent = "Draw again";
+  }
+  if (focus) (view === "draw" ? $("turn") : view === "done" ? $("doneTitle") : $("n0")).focus();
+}
+function text() {
+  return "SAFE JOURNEY PROGRAM: OUR ROLES\n\n" + ROLES.map((role, i) => (i + 1) + ". " + role[0] + ": " + state.names.find((n, p) => roleOf(p) === role)).join("\n") + "\n\nCommunications: shared by all four.";
+}
+function open(i) {
+  if (showing || state.picks.includes(i)) return;
+  state.picks.push(i); showing = true; save(); render(true);
+}
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const names = [0, 1, 2, 3].map(i => $("n" + i).value.trim().replace(/\s+/g, " "));
+  const err = names.some(n => !n) ? "Please type all four names." : new Set(names.map(n => n.toLowerCase())).size < 4 ? "Two names are the same. Add a surname to tell them apart." : "";
+  $("err").textContent = err; $("err").hidden = !err;
+  if (err) return;
+  state = { names, boxes: shuffled(), picks: [] }; showing = false; save(); render(true);
+};
+$("next").onclick = () => { showing = false; render(true); };
+$("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(text()); $("msg").textContent = "Copied. Paste it in your group."; }
+  catch { $("msg").textContent = "Copying is blocked here. Take a screenshot instead."; }
+};
+$("again").onclick = () => {
+  if ($("again").textContent === "Draw again") { $("again").textContent = "Yes, clear this result"; $("msg").textContent = "This removes the result above."; return; }
+  state.names.forEach((n, i) => $("n" + i).value = n); state = null; save(); render(true);
+};
+ROLES.forEach(role => { const d = el("div"); d.append(el("h3", role[0])); duties(d, role); $("list").append(d); });
+try {
+  const s = JSON.parse(localStorage.getItem(KEY));
+  if (s && s.names.length === 4 && s.boxes.length === 4 && Array.isArray(s.picks)) state = s;
+} catch {}
+render();
+}
 </script>
-
 </body>
 </html>
